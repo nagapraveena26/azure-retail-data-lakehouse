@@ -1,0 +1,4 @@
+review_id,order_id,review_score,review_comment_title,review_comment_message,review_creation_date,review_answer_timestamp
+r1,o100,5,,great,,
+r2,o101,4,,good,,
+r3,o102,3,,okay,,

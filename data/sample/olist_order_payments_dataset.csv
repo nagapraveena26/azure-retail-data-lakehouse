@@ -1,0 +1,4 @@
+order_id,payment_sequential,payment_type,payment_installments,payment_value
+o100,1,credit_card,2,170.00
+o101,1,boleto,1,110.00
+o102,1,credit_card,3,84.00
