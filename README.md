@@ -10,25 +10,32 @@ The implementation currently runs locally using PySpark and Delta Lake. Azure se
 
 ## Architecture
 
-```text
-Source CSV Files
-       |
-       v
-   BRONZE LAYER
- Raw data ingestion
-       |
-       v
-   SILVER LAYER
- Data cleaning and
- standardization
-       |
-       v
-    GOLD LAYER
- Fact Order and
- Daily Sales
-       |
-       v
- Data Quality Reports
+CSV Source Data
+      |
+      v
++----------------------+
+|   BRONZE LAYER       |
+|   Raw Delta Data     |
++----------------------+
+      |
+      v
++----------------------+
+|   SILVER LAYER       |
+| Clean & Transform   |
++----------------------+
+      |
+      v
++----------------------+
+|    GOLD LAYER        |
+|  Fact Order          |
+|  Daily Sales         |
++----------------------+
+      |
+      v
++----------------------+
+|  QUALITY REPORTS     |
+|  JSON Reports        |
++----------------------+
 ```
 
 ## Technology Stack
