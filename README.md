@@ -1,15 +1,16 @@
 # Azure Retail Data Lakehouse
 
-A hands-on Data Engineering portfolio project built using **Python, PySpark, Delta Lake and SQL concepts**, demonstrating a Bronze–Silver–Gold data architecture.
+A hands-on Data Engineering portfolio project built using **Python, PySpark, Delta Lake and SQL concepts**, demonstrating a Bronze–Silver–Gold Lakehouse architecture.
 
 ## Project Overview
 
 This project demonstrates how retail e-commerce data can be ingested, transformed, cleaned, validated and prepared for analytical reporting using a Lakehouse architecture.
 
-The implementation currently runs locally using PySpark and Delta Lake. Azure services are included in the proposed architecture for future cloud implementation.
+The pipeline currently runs locally using PySpark and Delta Lake. Azure services are included in the proposed architecture for future cloud implementation.
 
 ## Architecture
 
+```text
 CSV Source Data
       |
       v
@@ -21,20 +22,20 @@ CSV Source Data
       v
 +----------------------+
 |   SILVER LAYER       |
-| Clean & Transform   |
+| Clean & Transform    |
 +----------------------+
       |
       v
 +----------------------+
 |    GOLD LAYER        |
-|  Fact Order          |
-|  Daily Sales         |
+|   Fact Order         |
+|   Daily Sales        |
 +----------------------+
       |
       v
 +----------------------+
-|  QUALITY REPORTS     |
-|  JSON Reports        |
+|   QUALITY REPORTS    |
+|   JSON Reports       |
 +----------------------+
 ```
 
@@ -46,15 +47,15 @@ CSV Source Data
 - SQL concepts
 - JSON
 - Git and GitHub
-- Azure Data Lake Storage Gen2 (proposed cloud architecture)
-- Azure Databricks (proposed cloud architecture)
-- Azure Data Factory (planned orchestration option)
+- Azure Data Lake Storage Gen2 — proposed cloud architecture
+- Azure Databricks — proposed cloud architecture
+- Azure Data Factory — planned orchestration option
 
 ## Dataset
 
-The project uses the Brazilian E-Commerce Public Dataset by Olist.
+The project uses the **Brazilian E-Commerce Public Dataset by Olist**.
 
-The data represents e-commerce activities, including:
+The dataset represents e-commerce activities, including:
 
 - Customers
 - Orders
@@ -63,22 +64,24 @@ The data represents e-commerce activities, including:
 - Reviews
 - Products
 - Sellers
+- Geolocation
+- Product Category Translation
 
-The repository currently includes small synthetic sample CSV files for testing.
+Small sample CSV files are used for testing. The full source dataset is not included in the repository.
 
 ## Key Features
 
 - Ingests multiple CSV datasets into the Bronze layer.
 - Transforms and standardizes data in the Silver layer.
-- Uses Delta Lake format for data storage.
+- Stores processed data using Delta Lake.
 - Creates Gold analytical tables:
   - Fact Order
   - Daily Sales
 - Performs data-quality checks.
-- Identifies null values and duplicate IDs.
-- Validates non-negative item prices and payment values.
-- Checks orphan order references.
-- Generates JSON quality and execution reports.
+- Validates null values and duplicate IDs.
+- Checks for non-negative item prices and payment values.
+- Validates order references in related datasets.
+- Generates JSON quality and pipeline execution reports.
 
 ## Project Structure
 
@@ -116,19 +119,31 @@ git clone https://github.com/nagapraveena26/azure-retail-data-lakehouse.git
 cd azure-retail-data-lakehouse
 ```
 
-### 3. Install dependencies
+### 3. Create and activate a virtual environment (optional)
+
+```bash
+python -m venv .venv
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Execute the pipeline
+### 5. Execute the sample pipeline
 
 ```bash
-python src/pipeline.py --input-dir data/sample --output-dir output
+python -m src.pipeline --input-dir data/sample --output-dir output
 ```
 
-### 5. Review the output
+### 6. Review the output
 
 The pipeline generates:
 
@@ -141,20 +156,45 @@ The pipeline generates:
 
 ## Validation Results
 
-The initial local test using synthetic sample data completed successfully.
+The pipeline was successfully executed against both sample data and the full Olist dataset.
+
+### Sample Dataset Test
 
 - Pipeline execution status: PASS
 - Gold Fact Order records: 4
 - Gold Daily Sales records: 4
 - Data-quality checks: 7 passed
 
-These results represent the initial sample-data test, not the full Olist dataset.
+### Full Olist Dataset Test
+
+| Dataset / Output | Records |
+|---|---:|
+| Orders | 99,441 |
+| Customers | 99,441 |
+| Order Items | 112,650 |
+| Payments | 103,886 |
+| Reviews | 104,162 |
+| Products | 32,951 |
+| Sellers | 3,095 |
+| Gold Fact Order | 99,441 |
+| Gold Daily Sales | 10,742 |
+
+**Data Quality Results**
+
+- Total checks: 7
+- Passed: 7
+- Failed: 0
+- Overall pipeline status: PASS
+
+The checks covered null and duplicate order IDs, non-negative prices and payment values, valid order references, and one-row-per-order validation in the Gold fact table.
+
+These results represent a successful local execution using the full dataset. They do not represent an Azure cloud deployment.
 
 ## Future Enhancements
 
 - Integrate Azure Data Lake Storage Gen2.
-- Implement Azure Databricks cloud processing.
-- Add pipeline orchestration.
+- Implement cloud processing using Azure Databricks.
+- Add orchestration using Azure Data Factory.
 - Integrate Azure Monitor and Log Analytics.
 - Develop Power BI dashboards for sales analytics.
 
@@ -168,4 +208,3 @@ GitHub: https://github.com/nagapraveena26
 
 ---
 
-*This is an educational portfolio project. Local implementation and proposed cloud architecture are described separately to distinguish completed work from planned enhancements.*
