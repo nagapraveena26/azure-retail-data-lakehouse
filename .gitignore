@@ -3,8 +3,10 @@ __pycache__/
 *.pyc
 data/raw/
 output/
+output_full/
 .sparkStaging/
 .DS_Store
 .idea/
 .vscode/
 *.log
+data/sample/raw/
