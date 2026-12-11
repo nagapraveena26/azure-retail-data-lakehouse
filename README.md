@@ -69,6 +69,16 @@ The dataset represents e-commerce activities, including:
 
 Small sample CSV files are used for testing. The full source dataset is not included in the repository.
 
+## SQL Analytics
+
+The project includes three Spark SQL analysis modules executed against the Gold and Silver Delta tables:
+
+- `01_sales_performance.sql`: Overall sales KPIs, monthly sales trends, state-level sales, and top states.
+- `02_customer_analysis.sql`: Customer spending, top customers, repeat-customer analysis, and customer segmentation.
+- `03_product_analysis.sql`: Product-category revenue and quantity, top products, and freight-cost analysis.
+
+A total of 12 SQL queries are executed through `src/run_sql.py`.
+
 ## Key Features
 
 - Ingests multiple CSV datasets into the Bronze layer.
