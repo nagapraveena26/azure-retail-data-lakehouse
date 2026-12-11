@@ -190,6 +190,17 @@ The checks covered null and duplicate order IDs, non-negative prices and payment
 
 These results represent a successful local execution using the full dataset. They do not represent an Azure cloud deployment.
 
+## Project Execution Screenshots
+
+![Pipeline Summary](docs/Images/pipeline-summary.png.jpeg)
+
+![Quality Report - Part 1](docs/Images/Quality_Report-1.jpeg)
+
+![Quality Report - Part 2](docs/Images/Quality_Report-2.png)
+
+![Quality Report - Part 3](docs/Images/Quality_Report-3.png)
+
+![Quality Report - Part 4](docs/Images/Quality_Report-4.jpeg)
 ## Future Enhancements
 
 - Integrate Azure Data Lake Storage Gen2.
